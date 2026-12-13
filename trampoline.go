@@ -15,6 +15,7 @@ package gapstone
 // #cgo freebsd LDFLAGS: -L/usr/local/lib
 // #include <stdlib.h>
 // #include <capstone/capstone.h>
+// typedef const uint8_t gapstone_const_uint8_t;
 import "C"
 
 import (
@@ -25,7 +26,7 @@ import (
 // Because of a chicken and egg problem, this needs to be in a different file than
 // where it is used (engine.go), see https://github.com/golang/go/issues/9294.
 //export trampoline
-func trampoline(buffer *C.uint8_t, buflen C.size_t, offset C.size_t, user_data unsafe.Pointer) C.size_t {
+func trampoline(buffer *C.gapstone_const_uint8_t, buflen C.size_t, offset C.size_t, user_data unsafe.Pointer) C.size_t {
 	/*
 	   This is all a little confusing. Basically the callback system works as follows:
 	     - forward declaration above: extern size_t trampoline(...

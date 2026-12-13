@@ -15,7 +15,7 @@ package gapstone
 // #cgo freebsd LDFLAGS: -L/usr/local/lib
 // #include <stdlib.h>
 // #include <capstone/capstone.h>
-// extern size_t trampoline(uint8_t *buffer, size_t buflen, size_t offset, void *user_data);
+// extern size_t trampoline(const uint8_t *buffer, size_t buflen, size_t offset, void *user_data);
 import "C"
 
 import (
